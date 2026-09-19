@@ -302,9 +302,8 @@
             data.sections.about.skills.enabled
           ) {
             skillsHTML = `
-          <div class="mt-16">
-              <h2 class="font-bold text-xl text-gray-900 dark:text-white mb-6">${data.sections.about.skills.title
-              }</h2>
+          <div class="mt-16" id="skills">
+              ${createSectionDivider(data.sections.about.skills.title)}
               <div class="flex flex-wrap gap-3">
                   ${data.sections.about.skills.items
                 .map(
@@ -318,21 +317,76 @@
           }
         }
 
+        // --- Experience ---
+        let experienceHTML = "";
+        if (data.sections.experience && data.sections.experience.enabled) {
+          const experienceItemsHTML = data.sections.experience.items
+            .map(
+              (item) => {
+                let highlightsContent = "";
+                if (item.highlights && item.highlights.length > 0) {
+                  highlightsContent = `
+                    <ul class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-400 text-sm mt-2">
+                      ${item.highlights.map(h => `<li class="leading-relaxed">${h}</li>`).join("")}
+                    </ul>
+                  `;
+                } else if (item.description) {
+                  highlightsContent = `<p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mt-2">${item.description}</p>`;
+                }
+
+                return `
+        <div class="mb-8">
+          <div class="flex justify-between items-baseline mb-1">
+            <h3 class="font-medium text-lg text-gray-900 dark:text-white">${item.position}</h3>
+            <span class="text-sm font-mono text-gray-500 dark:text-gray-500">${item.period}</span>
+          </div>
+          <p class="text-gray-600 dark:text-gray-400 text-base mb-2">${item.company}${item.location ? ` &bull; ${item.location}` : ""}${item.employmentType ? ` &bull; ${item.employmentType}` : ""}</p>
+          ${highlightsContent}
+        </div>
+      `;
+              }
+            )
+            .join("");
+
+          experienceHTML = `
+        <div class="mt-16" id="experience">
+            ${createSectionDivider(data.sections.experience.title)}
+            ${experienceItemsHTML}
+        </div>
+      `;
+        }
+
         // --- Projects ---
         let projectsHTML = "";
         if (data.sections.projects && data.sections.projects.enabled) {
-          projectsHTML = `
-        <div class="mt-16" id="projects">
-          ${createSectionDivider(data.sections.projects.title)}
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-            ${data.sections.projects.items
-              .map(
-                (project) => `
-            <div class="mb-8">
-              <h3 class="font-medium text-lg text-gray-900 dark:text-white">${project.title
-                  }</h3>
-              <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-3">${project.description
-                  }</p>
+          const initialLimit = 6;
+          const items = data.sections.projects.items;
+          const hasMore = items.length > initialLimit;
+
+          const projectsListHTML = items
+            .map(
+              (project, index) => {
+                let highlightsHTML = "";
+                if (project.highlights && project.highlights.length > 0) {
+                  highlightsHTML = `
+                    <ul class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-400 text-sm mb-3">
+                      ${project.highlights.map(h => `<li class="leading-relaxed">${h}</li>`).join("")}
+                    </ul>
+                  `;
+                } else {
+                  highlightsHTML = `<p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-3">${project.description}</p>`;
+                }
+
+                const isHidden = index >= initialLimit;
+                const hiddenClass = isHidden ? "hidden extra-project-item" : "";
+
+                return `
+            <div class="mb-8 ${hiddenClass}">
+              <div class="flex justify-between items-baseline mb-1">
+                <h3 class="font-medium text-lg text-gray-900 dark:text-white">${project.title}</h3>
+                ${project.year ? `<span class="text-xs font-mono text-gray-500 dark:text-gray-500">${project.year}</span>` : ""}
+              </div>
+              ${highlightsHTML}
               <div class="flex flex-wrap gap-2 mb-4">
                 ${project.tags
                     .map(
@@ -369,34 +423,29 @@
                   }
               </div>
             </div>
-          `
-              )
-              .join("")}
-          </div>
-        </div>
-      `;
-        }
-
-        // --- Experience ---
-        let experienceHTML = "";
-        if (data.sections.experience && data.sections.experience.enabled) {
-          const experienceItemsHTML = data.sections.experience.items
-            .map(
-              (item) => `
-        <div class="mb-8">
-          <h3 class="font-medium text-lg text-gray-900 dark:text-white">${item.position}</h3>
-          <p class="text-gray-600 dark:text-gray-400 text-base mb-2">${item.company}</p>
-          <p class="text-gray-500 dark:text-gray-500 text-sm font-mono">${item.period}</p>
-          <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">${item.description}</p>
-        </div>
-      `
+          `;
+              }
             )
             .join("");
 
-          experienceHTML = `
-        <div class="mt-16" id="experience">
-            ${createSectionDivider(data.sections.experience.title)}
-            ${experienceItemsHTML}
+          const loadMoreBtnHTML = hasMore
+            ? `
+            <div class="flex justify-center mt-4">
+              <button id="load-more-projects-btn" class="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium border border-gray-300 dark:border-gray-700 rounded-full text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+                <span>Load More...</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>
+              </button>
+            </div>
+          `
+            : "";
+
+          projectsHTML = `
+        <div class="mt-16" id="projects">
+          ${createSectionDivider(data.sections.projects.title)}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+            ${projectsListHTML}
+          </div>
+          ${loadMoreBtnHTML}
         </div>
       `;
         }
@@ -412,7 +461,8 @@
                 <h3 class="font-medium text-lg text-gray-900 dark:text-white">${item.degree}</h3>
                 <div class="text-sm text-gray-500 dark:text-gray-500 font-mono">${item.period}</div>
             </div>
-            <p class="text-gray-600 dark:text-gray-400 text-base">${item.institution}</p>
+            <p class="text-gray-600 dark:text-gray-400 text-base">${item.institution}${item.location ? ` (${item.location})` : ""}</p>
+            ${item.cgpa ? `<p class="text-xs text-gray-500 font-mono mt-1">CGPA: ${item.cgpa}</p>` : ""}
         </div>
       `
             )
@@ -498,10 +548,6 @@
           footerHTML = `
         <footer class="py-8 text-center text-sm text-gray-500 dark:text-gray-600 flex flex-col items-center gap-4">
             <p>${data.footer.copyright}</p>
-            <a href="https://framecv.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">
-              <span>🚀</span>
-              <span>Built with Framecv.com</span>
-            </a>
         </footer>
       `;
         }
@@ -529,8 +575,8 @@
         <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed my-16">${data.settings.summary}</p>
         
         ${skillsHTML}
-        ${projectsHTML}
         ${experienceHTML}
+        ${projectsHTML}
         ${educationHTML}
         ${achievementsHTML}
         ${contactHTML}
@@ -568,6 +614,33 @@
         } catch (e) {
           console.warn("JSON-LD injection failed", e);
         }
+        const loadMoreBtn = document.getElementById("load-more-projects-btn");
+        if (loadMoreBtn) {
+          loadMoreBtn.addEventListener("click", () => {
+            const extraProjects = document.querySelectorAll(".extra-project-item");
+            if (!extraProjects.length) return;
+            const isHidden = extraProjects[0].classList.contains("hidden");
+
+            extraProjects.forEach((item) => {
+              if (isHidden) {
+                item.classList.remove("hidden");
+              } else {
+                item.classList.add("hidden");
+              }
+            });
+
+            if (isHidden) {
+              loadMoreBtn.innerHTML = `<span>Show Less</span> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708l6-6z"/></svg>`;
+            } else {
+              loadMoreBtn.innerHTML = `<span>Load More...</span> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>`;
+              const projectsSection = document.getElementById("projects");
+              if (projectsSection) {
+                projectsSection.scrollIntoView({ behavior: "smooth" });
+              }
+            }
+          });
+        }
+
         document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
           anchor.addEventListener("click", function (e) {
             e.preventDefault();

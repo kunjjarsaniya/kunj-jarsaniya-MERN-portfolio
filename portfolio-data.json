@@ -1,10 +1,10 @@
 {
   "settings": {
     "name": "Kunj Jarsaniya",
-    "title": "MERN Stack developer",
-    "location": "India",
-    "summary": "Experienced MERN Stack developer skilled in building responsive web applications with secure authentication and AI-powered features.",
-    "profileImage": "https://res.cloudinary.com/dyj0y0vsp/image/upload/v1765287784/Resume-image_w6xnzf.jpg"
+    "title": "Full Stack Developer",
+    "location": "Ahmedabad, Gujarat, India",
+    "summary": "Full Stack Developer with hands-on experience building production-grade web and mobile applications using React, Node.js, NestJS, and MongoDB. Skilled in AI integrations, real-time systems, REST API design, and scalable backend architecture. Hackathon winner (NU-Tech 2026) and Job-Ready Full Stack Developer certified by Sheryians Coding School.",
+    "profileImage": "https://res.cloudinary.com/dyj0y0vsp/image/upload/v1789837440/logo_aiyyn0.png"
   },
   "sections": {
     "hero": {
@@ -16,7 +16,7 @@
         },
         {
           "text": "View Resume",
-          "url": "https://drive.google.com/file/d/16VFalUwCDB4dzrRG8L-YZMbhTNxqoDAU/view?usp=sharing"
+          "url": "https://drive.google.com/file/d/1l2a5JLS8XOY51IwPxZ6s50qEynTL60dU/view?usp=sharing"
         }
       ]
     },
@@ -25,68 +25,137 @@
       "skills": {
         "enabled": true,
         "title": "Technical Skills",
+        "categories": [
+          {
+            "name": "Languages",
+            "items": ["TypeScript", "JavaScript", "Python", "HTML5", "CSS3"]
+          },
+          {
+            "name": "Frontend",
+            "items": ["React.js", "Next.js 15", "React Native", "Tailwind CSS", "Framer Motion"]
+          },
+          {
+            "name": "Backend",
+            "items": ["Node.js", "Express.js", "NestJS", "REST API Design", "JWT Auth", "Zod", "LangChain", "LangGraph", "Frappe Framework"]
+          },
+          {
+            "name": "Databases & Tools",
+            "items": ["MongoDB", "PostgreSQL", "MySQL", "MariaDB", "Prisma ORM", "Redis", "Docker", "AWS S3", "Git", "GitHub", "Vercel", "Render", "AWS"]
+          }
+        ],
         "items": [
-          "HTML",
-          "CSS",
-          "Tailwind CSS",
-          "SCSS",
-          "React JS",
-          "Node JS",
-          "Express JS",
-          "Python",
-          "LangChain",
-          "Mongo DB",
-          "Prisma ORM",
-          "GitHub",
-          "VS Code",
-          "Vercel",
-          "Render",
-          "Docker"
+          "TypeScript", "JavaScript", "Python", "HTML5", "CSS3",
+          "React.js", "Next.js 15", "React Native", "Tailwind CSS", "Framer Motion",
+          "Node.js", "Express.js", "NestJS", "REST API Design", "JWT Auth", "Zod", "LangChain", "LangGraph", "Frappe Framework",
+          "MongoDB", "PostgreSQL", "MySQL", "MariaDB", "Prisma ORM", "Redis", "Docker", "AWS S3", "Git", "GitHub", "Vercel", "Render", "AWS"
         ]
       }
     },
     "experience": {
-      "enabled": false,
+      "enabled": true,
       "title": "Work Experience",
-      "items": []
+      "items": [
+        {
+          "position": "MERN Stack Developer",
+          "company": "Urlwebwala",
+          "location": "Ahmedabad, Gujarat",
+          "employmentType": "Full-time · On-site",
+          "period": "May 2026 – Present",
+          "highlights": [
+            "Saffron Surveyors – Architected complete digital ecosystem from scratch including Website, Admin Panel, Backend APIs, and React Native Mobile App.",
+            "Hisgro – Built AI Hair Test System using Vision Language Models (VLMs) for scalp analysis and Hisgro Saalon AI Hairstyle Recommendation System based on facial features.",
+            "AntricoreTech – Developed complete backend and admin panel with dynamic website data synchronization.",
+            "KashthKala – Designed and implemented automation workflows that streamlined multiple core business operations."
+          ]
+        },
+        {
+          "position": "ERP Application Developer Intern",
+          "company": "Matiyas Solutions LLP",
+          "location": "Remote",
+          "employmentType": "Internship",
+          "period": "Mar 2026 – Apr 2026",
+          "highlights": [
+            "Built and customized ERP applications using Python (Frappe Framework) with DocTypes and automated workflows.",
+            "Designed relational data models using MariaDB with linked DocTypes and child tables for complex business logic.",
+            "Developed REST APIs, webhooks, and background jobs for system integration and asynchronous processing.",
+            "Configured role-based access control (RBAC) and deployed ERPNext using Docker."
+          ]
+        }
+      ]
     },
     "projects": {
       "enabled": true,
       "title": "Projects",
       "items": [
         {
-          "title": "Masterji - Modern Learning Management System (LMS)",
-          "description": "Masterji is a comprehensive, full-stack Learning Management System designed to create, manage, and deliver online courses with an intuitive, user-friendly interface. The platform features a robust course management system with drag-and-drop functionality, rich text editing, and secure file management. It supports multiple user roles, including students and instructors, with a focus on providing a seamless learning experience.",
+          "title": "MitraX",
+          "year": "2025",
+          "description": "Production-ready end-to-end encrypted communication platform featuring real-time messaging, voice & video calls, smart circles, event management, and Stripe & UPI payment integration.",
+          "highlights": [
+            "Production-ready end-to-end encrypted communication platform with real-time messaging, voice and video calls, smart circles, event management, and Stripe and UPI payment integration.",
+            "Architected scalable backend with NestJS and Bun runtime, WebRTC for peer-to-peer communication, Redis for pub/sub messaging, and Docker with CI/CD pipeline – 50,000+ lines of code."
+          ],
           "tags": [
-            "NextJS ",
-            "TypeScript ",
-            "React ",
-            "NodeJS ",
-            "PostgreSQL"
+            "React 19",
+            "NestJS",
+            "MongoDB",
+            "Redis",
+            "WebRTC",
+            "Docker",
+            "Bun",
+            "Stripe"
+          ],
+          "previewUrl": "https://mitrax.vercel.app",
+          "repoUrl": "https://github.com/kunjjarsaniya/mitrax"
+        },
+        {
+          "title": "Learnix LMS",
+          "year": "2026",
+          "description": "Full-stack Learning Management System achieving 95%+ Lighthouse score with drag-and-drop course builder, real-time progress tracking, and Stripe payment integration with webhook handling.",
+          "highlights": [
+            "Full-stack Learning Management System achieving 95%+ Lighthouse score with drag-and-drop course builder, real-time progress tracking, and Stripe payment integration with webhook handling.",
+            "Implemented AWS S3 presigned URLs for secure file uploads with file type validation, achieving 99% reduction in unauthorized access attempts."
+          ],
+          "tags": [
+            "Next.js 14",
+            "TypeScript",
+            "PostgreSQL",
+            "Prisma",
+            "AWS S3",
+            "Stripe"
           ],
           "previewUrl": "https://mastrji.vercel.app",
           "repoUrl": "https://github.com/kunjjarsaniya/Mastrji-Final-Year-Project"
         },
         {
-          "title": "AI Learning Assistant - \"RankUp\"",
-          "description": "Built a React + Node.js application integrating Google Gemini for AI content generation. Implemented document ingestion (PDF/TXT/PNG/JPG), automated flashcard/quiz generation, JWT auth, spaced repetition, and an analytics dashboard. Deployed backend and frontend-ready for Vercel.",
+          "title": "RankUp – AI Learning Assistant",
+          "year": "2026",
+          "description": "AI-powered Progressive Web App that converts uploaded PDFs and notes into flashcards, quizzes, and a document-aware chat interface using Google Gemini API with spaced repetition and offline mode support.",
+          "highlights": [
+            "AI-powered Progressive Web App that converts uploaded PDFs and notes into flashcards, quizzes, and a document-aware chat interface using Google Gemini API with spaced repetition and offline mode support."
+          ],
           "tags": [
-            "React",
-            "Tailwind CSS",
-            "Express",
+            "React 19",
+            "Node.js",
             "MongoDB",
-            "Google Gemini API"
+            "Gemini AI",
+            "Tailwind CSS"
           ],
           "previewUrl": "https://rankup-kunj.vercel.app",
           "repoUrl": "https://github.com/kunjjarsaniya/Ai-Learning-Assistant-APP"
         },
         {
-          "title": "Docly Cli",
-          "description": "Docly is a documentation generation tool that automates creating comprehensive project documentation using AI. It supports generating SRS, architecture diagrams, test cases, and more.",
+          "title": "Docly CLI",
+          "year": "2026",
+          "description": "Published npm package that auto-generates SRS documents, architecture diagrams, API documentation, and deployment guides for any codebase using AI.",
+          "highlights": [
+            "Published npm package that auto-generates SRS documents, architecture diagrams, API documentation, and deployment guides for any codebase using AI."
+          ],
           "tags": [
-            "NodeJS",
-            "Express",
-            "AI",
+            "Node.js",
+            "Gemini AI",
+            "npm",
+            "CLI",
             "Documentation"
           ],
           "previewUrl": "https://docly-kunj.vercel.app",
@@ -95,61 +164,78 @@
         },
         {
           "title": "AlertWise",
-          "description": "Built in just 24 hours by a collaborative team, this disaster preparedness and response education system leverages React for the frontend and Node.js for a fully functional backend.",
+          "year": "2026",
+          "description": "Disaster response education platform built in 24 hours at NU-Tech 2026 Hackathon with AI-driven emergency training content and real-time alert system.",
+          "highlights": [
+            "Disaster response education platform built in 24 hours at NU-Tech 2026 Hackathon with AI-driven emergency training content and real-time alert system."
+          ],
           "tags": [
+            "Node.js",
+            "AI Integration",
             "React",
-            "NodeJS",
-            "Disaster Management",
-            "Education",
             "MongoDB",
             "Express",
-            "Google Gemini API",
-            "Tailwind CSS"
+            "Gemini AI"
           ],
           "previewUrl": "https://alertwise.vercel.app",
           "repoUrl": "https://github.com/ZeelJasani/AlertWise"
         },
         {
-          "title": "Real-time Chat Application - \"QuickChat\"",
-          "description": "A full-stack real-time chat application that enables users to communicate instantly with others. The application features user authentication, real-time messaging, and modern UI/UX design. Built with a React frontend and Node.js/Express backend, it leverages WebSockets for seamless real-time communication.",
+          "title": "ZeroAnon",
+          "year": "2026",
+          "description": "Anonymous yet verified communication platform built during hackathon, enabling secure identity-protected interactions without compromising accountability.",
+          "highlights": [
+            "Anonymous yet verified communication platform built during hackathon, enabling secure identity-protected interactions without compromising accountability."
+          ],
           "tags": [
-            "React ",
-            "NodeJS ",
-            "MongoDB ",
-            "SocketIO ",
-            "Cloudinary "
+            "React",
+            "Node.js",
+            "WebSockets",
+            "MongoDB"
+          ],
+          "previewUrl": "https://zeroanon.vercel.app",
+          "repoUrl": "https://github.com/kunjjarsaniya/ZeroAnon"
+        },
+        {
+          "title": "Real-time Chat Application - \"QuickChat\"",
+          "description": "A full-stack real-time chat application that enables users to communicate instantly with others. The application features user authentication, real-time messaging, and modern UI/UX design built with WebSockets.",
+          "tags": [
+            "React",
+            "NodeJS",
+            "MongoDB",
+            "SocketIO",
+            "Cloudinary"
           ],
           "previewUrl": "https://quick-chat-kunj.vercel.app",
           "repoUrl": "https://github.com/kunjjarsaniya/Chat-app"
         },
         {
           "title": "CaptionKatha - AI Social Media Caption Generator",
-          "description": "CaptionKatha is an AI-powered web application that generates culturally relevant, engaging captions for social media content in multiple languages. Built with the MERN stack and powered by Google's Gemini AI, it helps content creators save time while maintaining authenticity in their posts.",
+          "description": "CaptionKatha is an AI-powered web application that generates culturally relevant, engaging captions for social media content in multiple languages powered by Google Gemini AI.",
           "tags": [
             "React",
             "SCSS",
             "NodeJS",
             "ExpressJS",
-            "Google Gemini AI",
-            "Vercel"
+            "Google Gemini AI"
           ],
           "previewUrl": "https://captionkatha.vercel.app",
           "repoUrl": "https://github.com/kunjjarsaniya/Social-Media-Caption-Generate-Backend-Project_Cohort"
         },
         {
           "title": "Moody-Player",
-          "description": "Built a web application that detects real-time facial expressions using face-api.js and recommends music based on user mood. Designed a responsive and intuitive interface with seamless integration to a RESTful API backend, delivering personalized music suggestions powered by AI-driven emotion detection.\n",
+          "description": "Web application that detects real-time facial expressions using face-api.js and recommends music based on user mood with personalized AI emotion detection.",
           "tags": [
             "face-api.js",
             "RESTful API",
-            " Emotion Detection"
+            "Emotion Detection"
           ],
           "previewUrl": "",
           "repoUrl": "https://github.com/kunjjarsaniya/Moody-Player"
         },
         {
           "title": "AI ChatBot - \"Chatur\"",
-          "description": "Developed a full-stack AI-powered chat app using React, Redux Toolkit, Node.js, Express, MongoDB, Socket.IO, Google GenAI, and JWT authentication.",
+          "description": "Full-stack AI-powered chat app using React, Redux Toolkit, Node.js, Express, MongoDB, Socket.IO, Google GenAI, and JWT authentication.",
           "tags": [
             "React",
             "NodeJS",
@@ -168,9 +254,17 @@
       "title": "Education",
       "items": [
         {
+          "institution": "Kalol Institute and Research Center (KIRC)",
+          "location": "Kalol, Gujarat",
+          "degree": "Bachelor of Engineering – Computer Engineering",
+          "period": "Jul 2026 – May 2029"
+        },
+        {
           "institution": "Noble University",
-          "degree": "Diploma In Computer engineering",
-          "period": "2024 - 2026"
+          "location": "Junagadh, Gujarat",
+          "degree": "Diploma in Computer Engineering",
+          "cgpa": "8.50",
+          "period": "2023 – 2026"
         }
       ]
     },
@@ -179,12 +273,12 @@
       "title": "Achievements & Certifications",
       "items": [
         {
-          "title": "NU-Tech 2026 Hackathon",
-          "description": "Participated in the NU-Tech 2026 Hackathon with the AlertWise project focusing on Disaster Preparedness and Response Education System."
+          "title": "NU-Tech 2026 Hackathon Winner",
+          "description": "Won NU-Tech 2026 Hackathon with AlertWise — a disaster response education platform built in 24 hours featuring AI-driven emergency training content and real-time alerts."
         },
         {
-          "title": "Job Ready Cohort Certificate",
-          "description": "Job-Ready Full Stack Developer certified by Sheryians Coding School. Proficient in Frontend, Backend, DS/A, and DevOps (CI/CD, Docker, Kubernetes)"
+          "title": "Job-Ready Full Stack Developer Certificate",
+          "description": "Certified Full Stack Developer by Sheryians Coding School. Proficient in Frontend, Backend, DS/A, and DevOps (CI/CD, Docker, Kubernetes)."
         },
         {
           "title": "YuthTech-25 HACKATHON",
@@ -200,8 +294,8 @@
       "enabled": true,
       "title": "Contact",
       "email": "kunjjarsaniya07@gmail.com",
-      "phone": "+91 9104012048",
-      "location": "India"
+      "phone": "+91 91040 12048",
+      "location": "Ahmedabad, Gujarat, India"
     },
     "social": {
       "enabled": true,
@@ -231,12 +325,16 @@
         "url": "#about"
       },
       {
-        "name": "Projects",
-        "url": "#projects"
+        "name": "Skills",
+        "url": "#skills"
       },
       {
         "name": "Experience",
         "url": "#experience"
+      },
+      {
+        "name": "Projects",
+        "url": "#projects"
       },
       {
         "name": "Education",
@@ -249,7 +347,7 @@
     ]
   },
   "footer": {
-    "enabled": false,
-    "copyright": "© 2025 Kunj Jarsaniya. All rights reserved."
+    "enabled": true,
+    "copyright": "© 2026 Kunj Jarsaniya. All rights reserved."
   }
 }
