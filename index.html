@@ -4,7 +4,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kunj Jarsaniya - Portfolio</title>
+  <title>Kunj Jarsaniya - Full Stack Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Kunj Jarsaniya, Full Stack Developer specializing in React, Node.js, NestJS, MongoDB, and AI integrations. Hackathon winner and MERN stack engineer." />
+  <meta name="keywords" content="Kunj Jarsaniya, Full Stack Developer, MERN Stack Developer, React Developer, Node.js Developer, NestJS, MongoDB, Web Developer, Portfolio, Ahmedabad, Gujarat, India, Hackathon Winner" />
+  <meta name="author" content="Kunj Jarsaniya" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#18181b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:site_name" content="Kunj Jarsaniya Portfolio" />
+  <meta property="og:title" content="Kunj Jarsaniya - Full Stack Developer Portfolio" />
+  <meta property="og:description" content="Full Stack Developer building production-grade web & mobile applications using React, Node.js, NestJS, and AI integrations." />
+  <meta property="og:image" content="https://res.cloudinary.com/dyj0y0vsp/image/upload/v1789837440/logo_aiyyn0.png" />
+  <meta property="og:type" content="profile" />
+  <meta property="profile:first_name" content="Kunj" />
+  <meta property="profile:last_name" content="Jarsaniya" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kunj Jarsaniya - Full Stack Developer Portfolio" />
+  <meta name="twitter:description" content="Full Stack Developer building production-grade web & mobile applications using React, Node.js, NestJS, and AI integrations." />
+  <meta name="twitter:image" content="https://res.cloudinary.com/dyj0y0vsp/image/upload/v1789837440/logo_aiyyn0.png" />
+
+  <!-- Favicons & Canonical -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="canonical" href="" id="canonical-link" />
+
+  <!-- JSON-LD Structured Data Schema -->
+  <script type="application/ld+json" id="json-ld-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kunj Jarsaniya",
+    "jobTitle": "Full Stack Developer",
+    "description": "Full Stack Developer with hands-on experience building production-grade web and mobile applications using React, Node.js, NestJS, and MongoDB.",
+    "image": "https://res.cloudinary.com/dyj0y0vsp/image/upload/v1789837440/logo_aiyyn0.png",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ahmedabad",
+      "addressRegion": "Gujarat",
+      "addressCountry": "India"
+    },
+    "email": "mailto:kunjjarsaniya07@gmail.com",
+    "sameAs": [
+      "https://github.com/kunjjarsaniya",
+      "https://linkedin.com/in/kunjjarsaniya-07"
+    ],
+    "knowsAbout": ["React", "Next.js", "Node.js", "NestJS", "MongoDB", "TypeScript", "JavaScript", "Python", "Tailwind CSS", "REST API", "AI Integrations"]
+  }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -45,8 +98,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="canonical" href="" id="canonical-link" />
   <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+    }
+    ::selection {
+      background-color: #22c55e;
+      color: #000000;
+    }
+    ::-moz-selection {
+      background-color: #22c55e;
+      color: #000000;
+    }
     .text-dynamic-primary {
       color: var(--primary-color);
     }
@@ -55,6 +119,26 @@
 
 <body
   class="bg-white text-gray-800 dark:bg-[#18181b] dark:text-gray-300 font-space-grotesk antialiased transition-colors duration-300">
+  
+  <!-- Loading Screen Animation -->
+  <div id="loading-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gray-50 dark:bg-[#121214] text-gray-900 dark:text-gray-100 transition-opacity duration-500">
+    <div class="relative flex items-center justify-center">
+      <div class="w-20 h-20 border-4 border-green-500/20 border-t-green-500 rounded-full animate-spin"></div>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <img src="favicon-32x32.png" alt="Loading" class="w-8 h-8 rounded animate-pulse" />
+      </div>
+    </div>
+    <div class="mt-6 flex items-center gap-2 font-mono text-sm tracking-wider text-gray-600 dark:text-gray-400">
+      <span class="text-green-500 font-bold">&gt;_</span>
+      <span>Loading Portfolio</span>
+      <span class="inline-flex gap-0.5">
+        <span class="animate-bounce text-green-500 font-bold">.</span>
+        <span class="animate-bounce text-green-500 font-bold [animation-delay:0.2s]">.</span>
+        <span class="animate-bounce text-green-500 font-bold [animation-delay:0.4s]">.</span>
+      </span>
+    </div>
+  </div>
+
   <div id="app"></div>
   <script>
     let portfolioData = null;
@@ -187,10 +271,13 @@
         element.setAttribute("content", content);
       };
 
-      // Standard meta tags
+      // Standard SEO meta tags
       createOrUpdateMeta("description", pageDescription, true);
+      createOrUpdateMeta("author", data.settings.name, true);
+      createOrUpdateMeta("robots", "index, follow, max-image-preview:large", true);
 
-      // Open Graph (for Facebook, LinkedIn, etc.)
+      // Open Graph
+      createOrUpdateMeta("og:site_name", `${data.settings.name} Portfolio`);
       createOrUpdateMeta("og:title", pageTitle);
       createOrUpdateMeta("og:description", pageDescription);
       createOrUpdateMeta("og:image", pageImage);
@@ -207,6 +294,31 @@
       const canonical = document.getElementById("canonical-link");
       if (canonical) {
         canonical.setAttribute("href", pageUrl.split("#")[0]);
+      }
+
+      // JSON-LD Schema Update
+      let jsonLdScript = document.getElementById("json-ld-schema");
+      if (jsonLdScript) {
+        const sameAsLinks = (data.sections && data.sections.social && data.sections.social.items)
+          ? data.sections.social.items.map(s => s.url)
+          : [];
+        const personSchema = {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": data.settings.name,
+          "jobTitle": data.settings.title,
+          "description": data.settings.summary,
+          "image": data.settings.profileImage,
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Ahmedabad",
+            "addressRegion": "Gujarat",
+            "addressCountry": "India"
+          },
+          "email": "mailto:" + (data.sections?.contact?.email || "kunjjarsaniya07@gmail.com"),
+          "sameAs": sameAsLinks
+        };
+        jsonLdScript.textContent = JSON.stringify(personSchema, null, 2);
       }
     }
 
@@ -707,18 +819,18 @@
           "app"
         ).innerHTML = `<div class="text-red-500 p-8">${err}</div>`;
         console.error(err);
+      } finally {
+        setTimeout(() => {
+          const loader = document.getElementById("loading-screen");
+          if (loader) {
+            loader.classList.add("opacity-0", "pointer-events-none");
+            setTimeout(() => loader.remove(), 500);
+          }
+        }, 400);
       }
     }
 
     document.addEventListener("DOMContentLoaded", renderPortfolio);
-
-    const style = document.createElement("style");
-    style.textContent = `
-  .text-dynamic-primary {
-      color: var(--primary-color);
-  }
-`;
-    document.head.append(style);
   </script>
 </body>
 
